@@ -1,5 +1,5 @@
 #include "aoc.h"
-
+#include "raylib.h"
 #include <curl/curl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -95,7 +95,7 @@ void try_compile(int year, int day) {
   char cmd[512];
   snprintf(cmd, 512,
            "cc -std=c17 -O3 -fPIC -Wl,-undefined -Wl,dynamic_lookup -shared -I "
-           ". -o %d/day%d.o %d/day%d.c $(pkg-config --cflags --libs z3) -lm",
+           ". -o %d/day%d.o %d/day%d.c $(pkg-config --cflags --libs z3) $(pkg-config raylib --cflags --libs) -lm",
            year, day, year, day);
   printf("compile: %s\n", cmd);
   system(cmd);
@@ -103,7 +103,7 @@ void try_compile(int year, int day) {
 
 bool run_day(Day *day, bool example) {
   // load input and solution module
-
+  day->example = example;
   char input_file[32];
   snprintf(input_file, 32, "%d/day%d%s.txt", day->year, day->day, example ? "_ex" : "");
 
@@ -198,24 +198,31 @@ int last_day(int year) {
 
 int main(int argc, char **argv) {
   if(argc < 3) {
-    fprintf(stderr, "Specify year and day, eg. ./main 2025 1 [ex]\n");
+    fprintf(stderr, "Specify year and day, eg. ./main 2025 1 [ex] [vis]\n");
     return 1;
   }
 
-  bool example = argc > 3 && strcmp(argv[3], "ex") == 0;
+  bool example=false, vis=false;
+  for(int i = 3; i < argc; i++) {
+    char *arg = argv[i];
+    if(strcmp(arg, "ex") == 0) example = true;
+    if(strcmp(arg, "vis") == 0) vis = true;
+  }
   int year = atoi(argv[1]);
 
+  if(vis) InitWindow(800, 600, "Advent Of Code");
   if (strcmp(argv[2], "all") == 0) {
     for (int i = 1; i <= last_day(year); i++) {
-      Day d = (Day){.year = year, .day = i};
+      Day d = (Day){.year = year, .day = i, .vis = vis};
       run_day(&d, false);
       print_day(d);
     }
   } else {
-    Day d = (Day){.year = atoi(argv[1]), .day = atoi(argv[2])};
+    Day d = (Day){.year = atoi(argv[1]), .day = atoi(argv[2]), .vis = vis};
     if (!run_day(&d, example))
       return 1;
     print_day(d);
   }
+  if(vis) CloseWindow();
   return 0;
 }

@@ -50,6 +50,8 @@ typedef struct Day {
   Answer part2;
   clock_t start;
   clock_t end;
+  bool example;
+  bool vis;
 } Day;
 
 typedef enum dir4 {
