@@ -69,6 +69,7 @@ void set_str_answer(Answer *a, str ans);
 #define PART2(x) ANSWER(&day->part2, (x))
 
 #define str_constant(X) ((str){.len=sizeof(X)-1, .data=X})
+#define cstr(X) ((str){.len=sizeof(X)-1, .data=X})
 
 bool str_splitat(str in, const char *chars, str *split, str *rest);
 bool str_splitat_all(str in, const char *chars, str *split, str *rest);
