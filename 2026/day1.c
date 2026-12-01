@@ -6,7 +6,6 @@ typedef struct gift {
 } gift;
 
 CMP_FN(cmp_count_asc, gift, count);
-CMP_FN_REV(cmp_count_desc, gift, count);
 
 void day1(Day *day) {
   str lines = day->input, line;
@@ -17,10 +16,9 @@ void day1(Day *day) {
     gifts[id].id = id;
     gifts[id].count += 1;
   }
-  qsort(gifts, 1000, sizeof(gift), cmp_count_desc);
-  PART1(gifts[0].id * gifts[1].id * gifts[2].id);
-
   qsort(gifts, 1000, sizeof(gift), cmp_count_asc);
+  PART1(gifts[997].id * gifts[998].id * gifts[999].id);
+
   int i = 0;
   while(gifts[i].count == 0) i++;
   PART2(gifts[i].id * gifts[i+1].id * gifts[i+2].id);
