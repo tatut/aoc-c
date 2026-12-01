@@ -86,7 +86,6 @@ void build() {
   }
 }
 
-// #define IS_OPEN(k) (open & ((u64)1 << v[(k)].idx))
 #define IS_OPEN(open,k) ( ((open) >> k) & 1 )
 #define OPEN(open,k) ((open) | ((u64)1 << k))
 
