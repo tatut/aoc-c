@@ -96,6 +96,7 @@ char *str_to_cstr(str str);
 str *str_lines(str in);
 bool str_scan(const char *fmt, str in, ...);
 int str_scan_any(str in, int num_fmt, ...);
+str str_concat(str left,str right);
 
 queue initq_(size_t item_type);
 void enq_(queue *q, uint8_t *item);

@@ -220,6 +220,17 @@ long str_to_long(str s) {
   return mul * l;
 }
 
+str str_concat(str left, str right) {
+  str out = {.len = left.len+right.len};
+  out.data = malloc(out.len);
+  if(!out.data) {
+    fprintf(stderr, "Out of memory ¯\\_(ツ)_/¯ %zu\n", out.len);
+    exit(1);
+  }
+  memcpy(out.data, left.data, left.len);
+  memcpy(out.data+left.len, right.data, right.len);
+  return out;
+}
 long str_to_long_rest(str s, str *rest) {
   long l=0;
   long mul = 1;
