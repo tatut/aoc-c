@@ -7,7 +7,6 @@ typedef struct light {
   u16 id;
   u16 connections[4];
   u16 num_connections;
-  int x, y;                 // 0 means unknown
 } light;
 
 light lights[MAX_ID];
@@ -36,8 +35,8 @@ typedef struct dist {
 } dist;
 
 typedef struct pos {
-  u16 x;
-  u16 y;
+  int x;
+  int y;
 } pos;
 
 
@@ -104,7 +103,7 @@ int distance_to_edge(u16 from, u16 *edge_ids, int num_edge_ids) {
   return distance;
 }
 
-int *distances_to_edge(u16 edge_start) {
+void distances_to_edge(u16 edge_start, int *_1, int *_2, int *_2026) {
   u16 edge[42] = {edge_start};
   u16 num_edge = 1;
   light *at = &lights[edge_start];
@@ -123,20 +122,17 @@ int *distances_to_edge(u16 edge_start) {
   found:;
   }
 
-  int *distances = calloc(MAX_ID, sizeof(int));
-  for (int i = 1; i < MAX_ID; i++) {
-    if (!lights[i].id)
-      continue;
-    distances[i] = distance_to_edge(i, edge, num_edge);
-  }
-  return distances;
+  *_1 = distance_to_edge(1, edge, num_edge);
+  *_2 = distance_to_edge(2, edge, num_edge);
+  *_2026 = distance_to_edge(2026, edge, num_edge);
+
 }
 
 
 u16 part1() {
   // bfs, the middle is the last one left in the queue
   queue q = initq(u16);
-  bool *visited = calloc(10000, 1);
+  bool *visited = calloc(MAX_ID, 1);
   for (u16 i = 0; i < MAX_ID; i++) {
     if (lights[i].num_connections == 2) {
       enq(q, i);
@@ -189,34 +185,27 @@ void day6(Day *day) {
     if(lights[i].num_connections == 2) corners[c++] = i;
   }
 
-  lights[1].x = 47; lights[1].y = 30;
-  lights[2].x = 29; lights[2].y = 59;
-  lights[3].x = 56; lights[3].y = 35;
-
-
   int p2x,p2y;
   // for each corner, take the two edge sides and measure distances to it
   for (int a = 0; a < 4; a++) {
-    int *x_distances = distances_to_edge(lights[corners[a]].connections[0]);
-    int *y_distances = distances_to_edge(lights[corners[a]].connections[1]);
+    pos _1, _2, _2026;
+    distances_to_edge(lights[corners[a]].connections[0],
+                      &_1.x, &_2.x, &_2026.x);
+    distances_to_edge(lights[corners[a]].connections[1],
+                      &_1.y, &_2.y, &_2026.y);
 
-    pos *coords = calloc(MAX_ID, sizeof(pos));
-    for (int i = 1; i < MAX_ID; i++) {
-      coords[i] = (pos){.x = x_distances[i], .y=y_distances[i]};
-    }
-
-    pos one = coords[1], two = coords[2];
-    pos _2026 = coords[2026];
     // the delta between the actual calculated coords and the
     // reference coords must be the same for our orientation to be valid
-    if (one.x - two.x == 47 - 29 && one.y - two.y ==  30 - 59) {
-      p2x = _2026.x + 47 - one.x;
-      p2y = _2026.y + 30 - one.y;
+    // refs 1: 47, 30
+    //      2: 29, 59
+    if (_1.x - _2.x == 47 - 29 && _1.y - _2.y ==  30 - 59) {
+      p2x = _2026.x + 47 - _1.x;
+      p2y = _2026.y + 30 - _1.y;
       goto done;
-    } else if (one.y - two.y == 47 - 29 && one.x - two.x == 30 - 59) {
+    } else if (_1.y - _2.y == 47 - 29 && _1.x - _2.x == 30 - 59) {
       // swap x/y and check again
-      p2x = _2026.y + 47 - one.y;
-      p2y = _2026.x + 30 - one.x;
+      p2x = _2026.y + 47 - _1.y;
+      p2y = _2026.x + 30 - _1.x;
       goto done;
     }
 
