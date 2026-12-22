@@ -13,6 +13,7 @@ typedef uint8_t u8;
 typedef uint16_t u16;
 typedef uint32_t u32;
 typedef uint64_t u64;
+typedef int64_t i64;
 
 typedef struct str {
   size_t len;
@@ -74,6 +75,7 @@ void set_str_answer(Answer *a, str ans);
 bool str_splitat(str in, const char *chars, str *split, str *rest);
 bool str_splitat_all(str in, const char *chars, str *split, str *rest);
 int str_indexof(str in, char ch);
+int str_find(str in, str sub);
 bool str_each_line(str *lines, str *line);
 bool is_space(char ch);
 bool is_digit(char ch);

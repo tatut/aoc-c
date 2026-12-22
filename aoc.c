@@ -1,4 +1,5 @@
 #include "aoc.h"
+#include <limits.h>
 #include <stdarg.h>
 
 void set_long_answer(Answer *a, long ans) {
@@ -163,6 +164,18 @@ bool str_splitat_all(str in, const char *chars, str *split, str *rest) {
 int str_indexof(str in, char ch) {
   for(int i=0;i<in.len;i++) {
     if(in.data[i] == ch) return i;
+  }
+  return -1;
+}
+
+int str_find(str in, str sub) {
+  if(sub.len == 0) return 0;
+  for(int i=0;i<in.len;i++) {
+    for(int j=0;j<sub.len;j++) {
+      if(in.data[i+j] != sub.data[j]) goto nope;
+    }
+    return i;
+  nope: continue;
   }
   return -1;
 }
@@ -512,6 +525,7 @@ long grid4_shortest_distance(void *grid, int width, int height, int from_x,
   long shortest = 999999999999;
   while (q.size) {
     n = deq(q, _pos);
+    //printf("AT: n.x=%d (%d), n.y=%d (%d)\n", n.x, to_x, n.y, to_y);
     if (n.x == to_x && n.y == to_y) {
       //printf("found %d, %d, steps: %d\n", n.x, n.y, n.steps);
       if (n.steps < shortest) {
