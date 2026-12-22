@@ -260,9 +260,6 @@ void find_cluster(grid *g, int x, int y, pcluster *cluster) {
 
 bool solve_cluster(grid *g, pcluster *cluster, int idx) {
   if(idx == cluster->size) {
-    // check loop len for each cluster position, if there's no short loops
-    //getchar();
-
     for(int j=0;j<idx;j++) {
       if(bad_path(g, cluster->p[j].x, cluster->p[j].y)) {
         return false;
@@ -276,11 +273,9 @@ bool solve_cluster(grid *g, pcluster *cluster, int idx) {
     u8 at = AT(g, x, y);
     for(int t=0;t<6;t++) {
       u8 type = types[t];
-      if(/*count(type & at) == 2 &&*/ valid(g, type, x, y)) {
+      if(count(type & at) == 2 && valid(g, type, x, y)) {
         AT(g, x, y) = type;
-        if(true) { //!bad_path(g, x, y)) {
-          if(solve_cluster(g, cluster, idx+1)) return true;
-        }
+        if(solve_cluster(g, cluster, idx+1)) return true;
         AT(g, x, y) = at;
       }
     }
